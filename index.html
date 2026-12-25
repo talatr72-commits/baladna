@@ -5,47 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بلدنا - الدواخلية</title>
 <style>
-body{font-family:Arial;background:#FFF7ED;margin:0;padding:15px}
-.header{background:#16A34A;color:#fff;padding:15px;border-radius:15px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:#fff;padding:20px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #0001}
-.card span{font-size:32px}
-input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}
+*{box-sizing:border-box} body{font-family:Arial;background:#FFF7ED;margin:0;padding:0}
+.top{background:#16A34A;color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 20px 20px}
+.top h1{margin:0;font-size:28px} .top p{margin:5px 0;opacity:.9}
+.tabs{display:flex;gap:8px;padding:12px;overflow:auto}
+.tab{background:#fff;border:2px solid #16A34A;padding:10px 16px;border-radius:20px;white-space:nowrap;font-weight:bold;cursor:pointer}
+.tab.active{background:#16A34A;color:#fff}
+.wrap{padding:0 12px 30px}
+.card{background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.price{color:#EA580C;font-weight:bold;font-size:18px}
+.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd}
 button{background:#F97316;color:#fff;border:0;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
-.product{background:#fff;padding:12px;border-radius:12px;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="header"><h2>🌾 بلدنا</h2><small>الدواخلية - مركز المحلة الكبرى - الغربية</small><p>كل حاجة من بلدك، لبلدك</p></div>
-<select><option>الغربية</option></select>
-<select><option>مركز المحلة الكبرى</option></select>
-<select><option>الدواخلية</option></select>
-<div class="grid">
-<div class="card"><span>🛒</span><br><b>سوق بلدنا</b></div>
-<div class="card"><span>🍲</span><br><b>أكل بيتي</b></div>
-<div class="card"><span>🔧</span><br><b>صنايعية بلدنا</b></div>
-<div class="card"><span>🤝</span><br><b>اطلب حد يساعدك</b></div>
+<div class="top"><h1>🌾 بلدنا</h1><p>الدواخلية - المحلة الكبرى - الغربية</p><small>من بلدك .. لبلدك ❤️</small></div>
+<div class="tabs">
+<div class="tab active" onclick="show('souk',this)">🛒 سوق بلدنا</div>
+<div class="tab" onclick="show('food',this)">🍲 أكل بيتي</div>
+<div class="tab" onclick="show('craft',this)">🔧 صنايعية</div>
+<div class="tab" onclick="show('add',this)">➕ أضف منتجك</div>
 </div>
-<h3>🛒 أضف منتجك</h3>
-<input id="name" placeholder="اسم المنتج - مثال: بيض بلدي">
-<input id="price" placeholder="السعر - مثال: 45 جنيه">
-<input id="phone" placeholder="رقم الواتساب">
-<button onclick="addProduct()">نشر في الدواخلية ✅</button>
-<div id="list">
-<div class="product"><b>بيض بلدي - طبق 30 بيضة</b><br>45 جنيه - أحمد من الدواخلية</div>
-<div class="product"><b>فراخ بلدي - الكيلو</b><br>95 جنيه - أم محمد من الدواخلية</div>
+<div class="wrap">
+<div id="souk">
+<div class="card"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600"><b>بيض بلدي - طبق 30 بيضة</b><br><span class="price">45 جنيه</span><br>أحمد - الدواخلية<a class="btn" href="https://wa.me/201000000000">اطلب واتساب 📲</a></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600"><b>فراخ بلدي - الكيلو</b><br><span class="price">95 جنيه</span><br>أم محمد - الدواخلية<a class="btn" href="https://wa.me/201000000000">اطلب واتساب 📲</a></div>
+</div>
+<div id="food" style="display:none">
+<div class="card"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"><b>محشي مشكل - طبق</b><br><span class="price">60 جنيه</span><br>أم أحمد - الدواخلية<a class="btn" href="https://wa.me/201000000000">اطلب واتساب 📲</a></div>
+</div>
+<div id="craft" style="display:none">
+<div class="card"><b>🔧 محمد السباك</b><br>سباكة - الدواخلية - 01000000000<a class="btn" href="https://wa.me/201000000000">كلم واتساب 📲</a></div>
+<div class="card"><b>⚡ أحمد الكهربائي</b><br>كهربا - الدواخلية - 01000000000<a class="btn" href="https://wa.me/201000000000">كلم واتساب 📲</a></div>
+<div class="card"><b>🪚 عم حسن النجار</b><br>نجارة - الدواخلية<a class="btn" href="https://wa.me/201000000000">كلم واتساب 📲</a></div>
+</div>
+<div id="add" style="display:none">
+<h3>أضف منتجك مجانا</h3>
+<input id="n" placeholder="اسم المنتج">
+<input id="p" placeholder="السعر">
+<input id="ph" placeholder="رقم الواتساب مثلا 01000000000">
+<button onclick="add()">نشر في الدواخلية ✅</button>
+<div id="list"></div>
+</div>
 </div>
 <script>
-function addProduct(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('price').value;
-let ph=document.getElementById('phone').value;
-if(!n||!p){alert('اكتب اسم المنتج والسعر');return;}
-let d=document.createElement('div');d.className='product';
-d.innerHTML='<b>'+n+'</b><br>'+p+' - الدواخلية<br>📞 <a href="https://wa.me/2'+ph+'">كلم واتساب</a>';
-document.getElementById('list').prepend(d);
-alert('اتنشر ✅');
-}
+function show(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['souk','food','craft','add'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+function add(){let n=document.getElementById('n').value,p=document.getElementById('p').value,ph=document.getElementById('ph').value;if(!n||!p){alert('اكتب الاسم والسعر');return}let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+n+'</b><br><span class=price>'+p+'</span><br>الدواخلية<a class=btn href="https://wa.me/2'+ph+'">اطلب واتساب 📲</a>';document.getElementById('list').prepend(d);alert('اتنشر ✅')}
 </script>
 </body>
 </html>
