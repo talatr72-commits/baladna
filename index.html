@@ -5,21 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بلدنا</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial;background:#FFF6E8;margin:0;padding-bottom:80px}
-.hero{position:relative}
-.hero img{width:100%;height:270px;object-fit:cover;display:block;border-radius:0 0 25px 25px}
+*{box-sizing:border-box} body{font-family:Arial;background:#FFF6E8;margin:0;padding-bottom:90px}
+.hero{position:relative}.hero img{width:100%;height:270px;object-fit:cover;display:block;border-radius:0 0 25px 25px}
 .loc-btn{position:absolute;top:14px;left:14px;background:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;box-shadow:0 2px 8px #0003;cursor:pointer}
 .search{background:#fff;display:flex;gap:8px;border-radius:14px;padding:13px;margin:12px 14px 0;color:#999;box-shadow:0 4px 12px #0002}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-.card{border-radius:18px;padding:16px;color:#fff;min-height:120px;cursor:pointer}
-.card b{font-size:19px;display:block}.card small{font-size:12px}
+.card{border-radius:18px;padding:16px;color:#fff;min-height:120px;cursor:pointer}.card b{font-size:19px;display:block}.card small{font-size:12px}
 .green{background:#1B9A4D}.orange{background:#FF8A1E}.teal{background:#0E9AA8}.red{background:#E85D3A}
 h3{padding:0 14px;display:flex;justify-content:space-between}
 .scroll{display:flex;gap:12px;overflow:auto;padding:0 14px}
-.pcard{background:#fff;min-width:150px;border-radius:16px;overflow:hidden}
-.pcard img{width:100%;height:110px;object-fit:cover}.pcard div{padding:8px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;text-align:center;font-size:12px;z-index:10}
-.bottom .on{color:#1B8A3D;font-weight:bold}
+.pcard{background:#fff;min-width:150px;border-radius:16px;overflow:hidden}.pcard img{width:100%;height:110px;object-fit:cover}.pcard div{padding:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #eee;text-align:center;font-size:12px;z-index:20}
+.bottom div{cursor:pointer;padding:4px 8px;border-radius:10px}.bottom .on{color:#1B8A3D;font-weight:bold;background:#E8F5E9}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:flex-end}
 .modal-box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow:auto}
 select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}
@@ -33,8 +30,6 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 </style>
 </head>
 <body>
-
-<!-- الصفحة الرئيسية -->
 <div id="home">
 <div class="hero"><img src="hero.png"><div class="loc-btn" onclick="openLoc()">📍 <span id="locText">الدواخلية، الغربية</span> ⌄</div></div>
 <div class="search">🔍 &nbsp; دَوّر على منتج، أكلة، خدمة...</div>
@@ -52,52 +47,32 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 </div>
 </div>
 
-<!-- صفحة السوق -->
-<div class="page" id="soukPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🛒 سوق بلدنا</h2>
-<div class="item"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400"><div><b>طماطم بلدي - الكيلو</b><br><span class="price">15 جنيه</span><br><small>أم أحمد - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400"><div><b>بيض بلدي - طبق</b><br><span class="price">90 جنيه</span><br><small>الحاج محمود - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div>
+<div class="page" id="soukPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🛒 سوق بلدنا</h2><div class="item"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400"><div><b>طماطم بلدي - الكيلو</b><br><span class="price">15 جنيه</span><br><small>أم أحمد - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div><div class="item"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400"><div><b>بيض بلدي - طبق</b><br><span class="price">90 جنيه</span><br><small>الحاج محمود - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div></div>
+<div class="page" id="foodPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🍲 أكل بيتي</h2><div class="item"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"><div><b>محشي مشكل - طبق</b><br><span class="price">60 جنيه</span><br><small>أم أحمد - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div></div>
+<div class="page" id="craftPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🔧 صنايعية بلدنا</h2><div class="item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"><div><b>محمد السباك</b><br><small>سباكة - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">كلم واتساب</a></div></div></div>
+<div class="page" id="helpPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🤝 اطلب حد يساعدك</h2><input placeholder="محتاج ايه؟ مثال: توكتوك للمحلة"><input placeholder="رقم الواتساب"><button class="savebtn" onclick="alert('تم! هنبعتلك حد من الدواخلية ✅')">اطلب دلوقتي</button></div>
+<div class="page" id="addPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>➕ أضف منتجك مجانا</h2><input id="pn" placeholder="اسم المنتج - مثال: بيض بلدي"><input id="pp" placeholder="السعر - مثال: 45 جنيه"><input id="pph" placeholder="رقم الواتساب"><button class="savebtn" onclick="addProduct()">نشر في الدواخلية ✅</button><div id="myList"></div></div>
+<div class="page" id="ordersPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🧾 طلباتي</h2><p>لسه مطلبتش حاجة. اطلب من السوق وهتظهر هنا.</p><div style="background:#fff;padding:14px;border-radius:14px">مثال: طماطم بلدي - 15 ج - <b style="color:#1B9A4D">تم التوصيل ✅</b></div></div>
+<div class="page" id="accountPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>👤 حسابي</h2><div style="background:#fff;padding:16px;border-radius:16px;text-align:center"><div style="font-size:50px">👤</div><b>أهلا بيك في بلدنا</b><br><small id="accLoc">الدواخلية، الغربية</small><br><br><button class="savebtn" onclick="openLoc()">غير مكاني 📍</button></div></div>
+<div class="page" id="catsPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>▦ كل الأقسام</h2><div class="grid" style="padding:0"><div class="card green" onclick="openPage('soukPage')"><b>سوق بلدنا</b></div><div class="card red" onclick="openPage('foodPage')"><b>أكل بيتي</b></div><div class="card teal" onclick="openPage('craftPage')"><b>صنايعية</b></div><div class="card orange" onclick="openPage('helpPage')"><b>اطلب حد يساعدك</b></div></div></div>
+
+<div class="modal" id="locModal"><div class="modal-box"><h3 style="padding:0">📍 اختار مكانك</h3><label>المحافظة</label><select id="gov" onchange="updateCenter()"><option>الغربية</option><option>الدقهلية</option><option>المنوفية</option><option>كفر الشيخ</option></select><label>المركز</label><select id="center" onchange="updateVillage()"><option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option></select><label>القرية</label><select id="village"><option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option></select><button class="savebtn" onclick="saveLoc()">تأكيد المكان ✅</button></div></div>
+
+<div class="bottom">
+<div id="bHome" class="on" onclick="goHome()">🏠<br>الرئيسية</div>
+<div id="bCats" onclick="openPage('catsPage')">▦<br>الأقسام</div>
+<div onclick="openPage('addPage')" style="font-size:26px;line-height:1">➕</div>
+<div id="bOrders" onclick="openPage('ordersPage')">🧾<br>طلباتي</div>
+<div id="bAcc" onclick="openPage('accountPage')">👤<br>حسابي</div>
 </div>
-
-<!-- صفحة الأكل -->
-<div class="page" id="foodPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🍲 أكل بيتي</h2>
-<div class="item"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"><div><b>محشي مشكل - طبق</b><br><span class="price">60 جنيه</span><br><small>أم أحمد - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400"><div><b>فطير مشلتت</b><br><span class="price">80 جنيه</span><br><small>أم محمد - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">اطلب واتساب</a></div></div>
-</div>
-
-<!-- صفحة الصنايعية -->
-<div class="page" id="craftPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🔧 صنايعية بلدنا</h2>
-<div class="item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"><div><b>محمد السباك</b><br><small>سباكة - الدواخلية - متاح دلوقتي</small><br><a class="wbtn" href="https://wa.me/201000000000">كلم واتساب</a></div></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400"><div><b>أحمد الكهربائي</b><br><small>كهربا - الدواخلية</small><br><a class="wbtn" href="https://wa.me/201000000000">كلم واتساب</a></div></div>
-</div>
-
-<!-- صفحة اطلب حد -->
-<div class="page" id="helpPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🤝 اطلب حد يساعدك</h2>
-<p>محتاج توصيلة؟ مشوار؟ حد يشيل حاجة؟</p>
-<input placeholder="انت محتاج ايه؟ مثال: عايز توكتوك يوديني المحلة">
-<input placeholder="رقم الواتساب">
-<button class="savebtn" onclick="alert('تم! هنبعتلك حد من الدواخلية ✅')">اطلب دلوقتي</button>
-</div>
-
-<!-- نافذة المكان -->
-<div class="modal" id="locModal"><div class="modal-box">
-<h3 style="padding:0">📍 اختار مكانك</h3>
-<label>المحافظة</label>
-<select id="gov" onchange="updateCenter()"><option>الغربية</option><option>الدقهلية</option><option>المنوفية</option><option>كفر الشيخ</option></select>
-<label>المركز</label>
-<select id="center" onchange="updateVillage()"><option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option></select>
-<label>القرية</label>
-<select id="village"><option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option></select>
-<button class="savebtn" onclick="saveLoc()">تأكيد المكان ✅</button>
-</div></div>
-
-<div class="bottom"><div class="on" onclick="goHome()">🏠<br>الرئيسية</div><div onclick="openPage('soukPage')">▦<br>الأقسام</div><div style="font-size:22px">➕</div><div>🧾<br>طلباتي</div><div>👤<br>حسابي</div></div>
 <script>
-function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(id=='catsPage')document.getElementById('bCats').classList.add('on');if(id=='ordersPage')document.getElementById('bOrders').classList.add('on');if(id=='accountPage')document.getElementById('bAcc').classList.add('on');window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('home').style.display='block';document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));document.getElementById('bHome').classList.add('on');window.scrollTo(0,0)}
 function openLoc(){document.getElementById('locModal').style.display='flex'}
-function saveLoc(){let v=document.getElementById('village').value;let g=document.getElementById('gov').value;document.getElementById('locText').innerText=v+'، '+g;document.getElementById('locModal').style.display='none';alert('تمام، انت دلوقتي في '+v+' ✅')}
+function saveLoc(){let v=document.getElementById('village').value;let g=document.getElementById('gov').value;document.getElementById('locText').innerText=v+'، '+g;document.getElementById('accLoc').innerText=v+'، '+g;document.getElementById('locModal').style.display='none';alert('تمام، انت دلوقتي في '+v+' ✅')}
 function updateCenter(){let gov=document.getElementById('gov').value;let c=document.getElementById('center');if(gov=='الدقهلية'){c.innerHTML='<option>المنصورة</option><option>ميت غمر</option><option>دكرنس</option>'}else{c.innerHTML='<option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option>'}updateVillage()}
 function updateVillage(){let cen=document.getElementById('center').value;let v=document.getElementById('village');if(cen=='المحلة الكبرى'){v.innerHTML='<option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option>'}else if(cen=='طنطا'){v.innerHTML='<option>طنطا</option><option>برما</option><option>شوبر</option>'}else if(cen=='المنصورة'){v.innerHTML='<option>المنصورة</option><option>طلخا</option><option>نبروه</option>'}}
+function addProduct(){let n=document.getElementById('pn').value,p=document.getElementById('pp').value;if(!n||!p){alert('اكتب الاسم والسعر');return}let d=document.createElement('div');d.style.cssText='background:#fff;padding:12px;border-radius:12px;margin-top:10px';d.innerHTML='<b>'+n+'</b><br><span class=price>'+p+'</span> - الدواخلية ✅';document.getElementById('myList').prepend(d);alert('اتنشر ✅')}
 document.getElementById('locModal').addEventListener('click',function(e){if(e.target==this)this.style.display='none'});
 </script>
 </body>
