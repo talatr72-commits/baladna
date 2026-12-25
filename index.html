@@ -9,8 +9,7 @@
 .topbar{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px #0001}
 .loc-btn{background:#FFF6E8;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .login-btn{background:#1B9A4D;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{position:relative}.hero img{width:100%;height:auto;display:block;border-radius:0 0 25px 25px}
-.hero-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 60%);border-radius:0 0 25px 25px;text-shadow:0 2px 8px #000}
+.hero img{width:100%;height:auto;display:block;border-radius:0 0 25px 25px}
 .search{background:#fff;display:flex;border-radius:14px;padding:0;margin:12px 14px 0;box-shadow:0 4px 12px #0002;overflow:hidden}
 .search input{border:0;flex:1;padding:13px;outline:none;font-size:15px}
 .search button{background:#1B9A4D;color:#fff;border:0;padding:0 16px;font-weight:bold}
@@ -45,8 +44,8 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 </head>
 <body>
 <div id="home">
-<div class="topbar" style="direction:ltr"><div class="login-btn" id="topLoginBtn" onclick="goAccount()">دخول 👤</div><div style="font-weight:bold;font-size:18px">🌾 بلدنا</div><div class="loc-btn" onclick="openLoc()">📍 <span id="locText">الدواخلية، الغربية</span> ⌄</div></div>
-<div class="hero"><img src="hero.png"><div class="hero-text"><div style="font-size:34px;font-weight:bold">🌾 أهلا بيك في بلدنا</div><div style="font-size:15px;margin-top:6px">من أهل بلدك، لأهل بلدك • الدواخلية</div></div></div>
+<div class="topbar"><div class="login-btn" id="topLoginBtn" onclick="goAccount()">دخول 👤</div><div style="font-weight:bold;font-size:18px">🌾 بلدنا</div><div class="loc-btn" onclick="openLoc()">📍 <span id="locText">الدواخلية، الغربية</span> ⌄</div></div>
+<div class="hero"><img src="hero.png"></div>
 <div class="search"><input id="searchInput" placeholder="دَوّر على منتج، أكلة، خدمة..." oninput="doSearch()"><button onclick="doSearch()">بحث 🔍</button></div>
 <div id="searchResult" style="padding:10px 14px 0"></div>
 <div class="grid">
@@ -60,7 +59,6 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <h3>الأكثر طلباً قريب منك <span style="color:#E85D00;font-size:13px" onclick="openPage('soukPage')">شوف الكل ›</span></h3>
 <div class="scroll" id="homeScroll"></div>
 </div>
-
 <div class="page" id="loginPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><div style="text-align:center;padding:20px 0 10px"><div style="font-size:60px">🌾</div><h2>أهلا بيك في بلدنا</h2><p style="color:#777">سجل دخول عشان تطلب وتبيع</p></div>
 <label>انت مين؟</label>
 <div class="role"><div id="roleBuyer" class="sel" onclick="setRole('buyer')">🛒<br><b>زبون</b><br><small>عايز اشتري</small></div><div id="roleSeller" onclick="setRole('seller')">🏪<br><b>تاجر / صنايعي / سواق</b><br><small>عايز ابيع شغلي</small></div></div>
@@ -76,7 +74,6 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <input type="file" id="sellerImgInput" accept="image/*" style="display:none" onchange="previewSellerImg(this)">
 </div>
 <button class="savebtn" onclick="doLogin()">دخول بلدنا ✅</button></div>
-
 <div class="page" id="profilePage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><div class="profile-head">
 <div class="profile-pic-wrap"><div class="avatar" id="profileAvatar">👤</div><img id="profilePhoto"><div class="change-pic" onclick="document.getElementById('profileChangeInput').click()">📷</div></div>
 <input type="file" id="profileChangeInput" accept="image/*" style="display:none" onchange="changeProfilePhoto(this)">
@@ -84,7 +81,6 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <h2 id="accName" style="margin:8px 0 5px">أهلا بيك</h2><p id="accRole" style="color:#1B9A4D;font-weight:bold;margin:2px"></p><p id="accPhone" style="color:#777;margin:2px">📞</p><p id="accLoc" style="color:#777;margin:2px">📍 الدواخلية، الغربية</p><p id="accVillage" style="color:#777;margin:2px"></p></div>
 <div id="myWorkSection" style="display:none"><h3 style="padding:10px 0 0">🖼️ شغلي</h3><div class="gallery" id="myWorkGallery"></div></div>
 <div style="margin-top:14px"><div class="menu-item" onclick="openPage('ordersPage')">🧾 طلباتي <span>›</span></div><div class="menu-item" id="myWorkBtn" onclick="openPage('addPage')" style="display:none">➕ شغلي / أضف منتج وصورة <span>›</span></div><div class="menu-item" onclick="openLoc()">📍 غير مكاني <span>›</span></div><div class="menu-item" onclick="doLogout()" style="color:red">🚪 تسجيل خروج <span>›</span></div></div></div>
-
 <div class="page" id="soukPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🛒 سوق بلدنا</h2><div id="soukList"></div></div>
 <div class="page" id="foodPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🍲 أكل بيتي</h2><div id="foodList"></div></div>
 <div class="page" id="craftPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🔧 صنايعية بلدنا</h2><div id="craftList"></div><button class="savebtn" style="margin-top:10px" onclick="goAccount()">أنا صنايعي، سجلني 📝</button></div>
