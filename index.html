@@ -39,7 +39,8 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 .profile-pic-wrap{position:relative;width:110px;margin:0 auto}.profile-pic-wrap img{width:110px;height:110px;object-fit:cover;border-radius:50%;display:none}.change-pic{position:absolute;bottom:0;right:0;background:#1B9A4D;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #fff;font-size:16px}
 .login-page{background:linear-gradient(180deg,#1B9A4D,#0E6B33);min-height:100vh;padding:22px 16px 90px}
 .login-card{background:#fff;border-radius:26px;padding:24px 20px;max-width:420px;margin:0 auto;box-shadow:0 15px 40px rgba(0,0,0,.25)}
-.login-logo{width:90px;height:90px;background:#FFF6E8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;margin:-68px auto 12px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.login-logo{width:90px;height:90px;background:#FFF6E8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;margin:-68px auto 12px;box-shadow:0 8px 20px rgba(0,0,0,.15);overflow:hidden;padding:0}
+.login-logo img{width:100%;height:100%;object-fit:cover}
 .login-card input{background:#F6F6F6;border:0;border-radius:14px}
 .login-card .savebtn{border-radius:14px;box-shadow:0 8px 18px rgba(27,154,77,.35);margin-top:10px}
 .login-note{text-align:center;color:#fff;font-size:13px;margin-top:14px;opacity:.9}
@@ -67,7 +68,7 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <div class="page login-page" id="loginPage">
 <div style="text-align:center;padding:18px 0 55px;color:#fff"><div style="font-size:18px;font-weight:bold">🌾 بلدنا</div><div style="font-size:13px;opacity:.9;margin-top:4px">من أهل بلدك، لأهل بلدك</div></div>
 <div class="login-card">
-<div class="login-logo">🌾</div>
+<div class="login-logo"><img src="logo.jpg"></div>
 <h2 style="text-align:center;margin:4px 0">أهلا بيك في بلدنا</h2>
 <p style="text-align:center;color:#777;font-size:13px;margin:0 0 14px">سجل دخول عشان تشوف السوق والمكتبات والصنايعية والسواقين والصيدليات</p>
 <label>انت مين؟</label>
@@ -131,7 +132,7 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <div class="modal" id="locModal"><div class="modal-box"><h3 style="padding:0">📍 اختار مكانك</h3><label>المحافظة</label><select id="gov" onchange="updateCenter()"><option>الغربية</option><option>الدقهلية</option><option>المنوفية</option><option>كفر الشيخ</option></select><label>المركز</label><select id="center" onchange="updateVillage()"><option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option></select><label>القرية</label><select id="village"><option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option></select><button class="savebtn" onclick="saveLoc()">تأكيد المكان ✅</button></div></div>
 <div class="modal" id="welcomeModal" style="align-items:center;justify-content:center;padding:20px">
 <div class="modal-box" style="border-radius:26px;text-align:center;max-width:400px">
-<div style="font-size:60px">🌾</div>
+<img src="logo.jpg" style="width:90px;height:90px;border-radius:50%">
 <h2 style="margin:8px 0">أهلا بيك في بلدنا ❤️</h2>
 <p style="color:#555;line-height:1.8;font-size:15px;margin:8px 0">
 <b>بلدنا</b> هو سوق بلدك على موبايلك.<br>
