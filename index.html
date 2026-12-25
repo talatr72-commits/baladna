@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بلدنا - الدواخلية</title>
+<style>
+body{font-family:Arial;background:#FFF7ED;margin:0;padding:15px}
+.header{background:#16A34A;color:#fff;padding:15px;border-radius:15px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:#fff;padding:20px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #0001}
+.card span{font-size:32px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}
+button{background:#F97316;color:#fff;border:0;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
+.product{background:#fff;padding:12px;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header"><h2>🌾 بلدنا</h2><small>الدواخلية - مركز المحلة الكبرى - الغربية</small><p>كل حاجة من بلدك، لبلدك</p></div>
+<select><option>الغربية</option></select>
+<select><option>مركز المحلة الكبرى</option></select>
+<select><option>الدواخلية</option></select>
+<div class="grid">
+<div class="card"><span>🛒</span><br><b>سوق بلدنا</b></div>
+<div class="card"><span>🍲</span><br><b>أكل بيتي</b></div>
+<div class="card"><span>🔧</span><br><b>صنايعية بلدنا</b></div>
+<div class="card"><span>🤝</span><br><b>اطلب حد يساعدك</b></div>
+</div>
+<h3>🛒 أضف منتجك</h3>
+<input id="name" placeholder="اسم المنتج - مثال: بيض بلدي">
+<input id="price" placeholder="السعر - مثال: 45 جنيه">
+<input id="phone" placeholder="رقم الواتساب">
+<button onclick="addProduct()">نشر في الدواخلية ✅</button>
+<div id="list">
+<div class="product"><b>بيض بلدي - طبق 30 بيضة</b><br>45 جنيه - أحمد من الدواخلية</div>
+<div class="product"><b>فراخ بلدي - الكيلو</b><br>95 جنيه - أم محمد من الدواخلية</div>
+</div>
+<script>
+function addProduct(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('price').value;
+let ph=document.getElementById('phone').value;
+if(!n||!p){alert('اكتب اسم المنتج والسعر');return;}
+let d=document.createElement('div');d.className='product';
+d.innerHTML='<b>'+n+'</b><br>'+p+' - الدواخلية<br>📞 <a href="https://wa.me/2'+ph+'">كلم واتساب</a>';
+document.getElementById('list').prepend(d);
+alert('اتنشر ✅');
+}
+</script>
+</body>
+</html>
