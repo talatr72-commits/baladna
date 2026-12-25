@@ -3,54 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بلدنا - الدواخلية</title>
+<title>بلدنا</title>
 <style>
 *{box-sizing:border-box} body{font-family:Arial;background:#FFF6E8;margin:0;padding-bottom:80px}
-.hero{background:url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=900') center/cover;height:250px;position:relative;border-radius:0 0 25px 25px;overflow:hidden}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1),rgba(255,255,255,.95))}
-.hero-content{position:relative;z-index:2;padding:16px;text-align:center}
-.topbar{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;color:#1B8A3D;background:#fff;padding:6px 12px;border-radius:20px}
-.hero-content h1{font-size:48px;margin:8px 0 0;color:#1B8A3D;line-height:.9}
-.hero-content h1 span{font-size:16px;color:#555}
-.hero-content p{margin:4px 0;color:#333;font-weight:bold}
-.badge{background:#1B8A3D;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block}
-.search{background:#fff;display:flex;align-items:center;gap:8px;border-radius:14px;padding:13px;margin:12px 14px 0;color:#999;box-shadow:0 4px 12px #0002}
+.hero{position:relative}
+.hero img{width:100%;height:270px;object-fit:cover;display:block;border-radius:0 0 25px 25px}
+.loc-btn{position:absolute;top:14px;left:14px;background:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;box-shadow:0 2px 8px #0003;cursor:pointer}
+.search{background:#fff;display:flex;gap:8px;border-radius:14px;padding:13px;margin:12px 14px 0;color:#999;box-shadow:0 4px 12px #0002}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-.card{border-radius:18px;padding:16px;color:#fff;min-height:120px;position:relative}
-.card b{font-size:19px;display:block}
-.card small{font-size:12px;opacity:.95}
-.card .go{background:#fff;color:#000;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:10px;font-weight:bold}
+.card{border-radius:18px;padding:16px;color:#fff;min-height:120px}
+.card b{font-size:19px;display:block}.card small{font-size:12px}
 .green{background:#1B9A4D}.orange{background:#FF8A1E}.teal{background:#0E9AA8}.red{background:#E85D3A}
 h3{padding:0 14px;display:flex;justify-content:space-between}
 .scroll{display:flex;gap:12px;overflow:auto;padding:0 14px}
-.pcard{background:#fff;min-width:150px;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.pcard img{width:100%;height:110px;object-fit:cover}
-.pcard div{padding:8px}
-.price{color:#E85D00;font-weight:bold}
+.pcard{background:#fff;min-width:150px;border-radius:16px;overflow:hidden}
+.pcard img{width:100%;height:110px;object-fit:cover}.pcard div{padding:8px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;text-align:center;font-size:12px}
 .bottom .on{color:#1B8A3D;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:flex-end}
+.modal-box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px}
+select{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}
+.savebtn{background:#1B9A4D;color:#fff;border:0;padding:14px;width:100%;border-radius:12px;font-size:16px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="hero"><div class="hero-content">
-<div class="topbar"><span>📍 المنصورة، الدقهلية ✓</span><span>🔔</span></div>
-<p style="margin-top:14px">أهلاً بيك في</p>
-<h1>بلدنا 🌾<br><span>كل اللي محتاجه، قريب منك</span></h1>
-<div class="badge">من قلب الريف المصري</div>
-</div></div>
-<div class="search">🔍 &nbsp; دَوّر على منتج، أكلة، خدمة... <span style="margin-right:auto">⚙️</span></div>
+<div class="hero">
+<img src="hero.png">
+<div class="loc-btn" onclick="openLoc()">📍 <span id="locText">الدواخلية، الغربية</span> ⌄</div>
+</div>
+<div class="search">🔍 &nbsp; دَوّر على منتج، أكلة، خدمة...</div>
 <div class="grid">
-<div class="card green"><div style="font-size:32px">🛒🧺</div><b>سوق بلدنا</b><br><small>خضار • فاكهة • منتجات</small><div class="go">←</div></div>
-<div class="card orange"><div style="font-size:32px">🤝❤️</div><b>اطلب حد يساعدك</b><br><small>خدمات مساعدة سريعة</small><div class="go">←</div></div>
-<div class="card red"><div style="font-size:32px">🍲</div><b>أكل بيتي</b><br><small>من مطابخ ستات بلدنا</small><div class="go">←</div></div>
-<div class="card teal"><div style="font-size:32px">🔧👷</div><b>صنايعية بلدنا</b><br><small>سباكة • كهربا • نجارة</small><div class="go">←</div></div>
+<div class="card green"><div style="font-size:32px">🛒</div><b>سوق بلدنا</b><br><small>خضار • فاكهة • منتجات</small></div>
+<div class="card orange"><div style="font-size:32px">🤝</div><b>اطلب حد يساعدك</b><br><small>خدمات مساعدة سريعة</small></div>
+<div class="card red"><div style="font-size:32px">🍲</div><b>أكل بيتي</b><br><small>من مطابخ ستات بلدنا</small></div>
+<div class="card teal"><div style="font-size:32px">🔧</div><b>صنايعية بلدنا</b><br><small>سباكة • كهربا • نجارة</small></div>
 </div>
 <h3>الأكثر طلباً قريب منك <span style="color:#E85D00;font-size:13px">شوف الكل ›</span></h3>
 <div class="scroll">
-<div class="pcard"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400"><div><b>طماطم بلدي</b><br><small>15 ج/كيلو - أم أحمد</small><br><span class="price">⭐ 4.8</span> <small>2 كم</small></div></div>
-<div class="pcard"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400"><div><b>بيض بلدي</b><br><small>90 ج/طبق - الحاج محمود</small><br><span class="price">⭐ 4.9</span> <small>1.5 كم</small></div></div>
-<div class="pcard"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"><div><b>سباك محترف</b><br><small>يبدأ من 100 ج - كابتن سيد</small><br><span class="price">⭐ 4.7</span> <small>1 كم</small></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400"><div><b>طماطم بلدي</b><br><small>15 ج/كيلو - أم أحمد</small></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400"><div><b>بيض بلدي</b><br><small>90 ج/طبق - الحاج محمود</small></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400"><div><b>سباك محترف</b><br><small>يبدأ من 100 ج</small></div></div>
 </div>
-<div class="bottom"><div class="on">🏠<br>الرئيسية</div><div>▦<br>الأقسام</div><div style="font-size:20px">➕</div><div>🧾<br>طلباتي</div><div>👤<br>حسابي</div></div>
+<div class="modal" id="locModal"><div class="modal-box">
+<h3 style="padding:0">📍 اختار مكانك</h3>
+<label>المحافظة</label>
+<select id="gov" onchange="updateCenter()">
+<option>الغربية</option><option>الدقهلية</option><option>المنوفية</option><option>كفر الشيخ</option><option>البحيرة</option>
+</select>
+<label>المركز</label>
+<select id="center" onchange="updateVillage()">
+<option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option><option>كفر الزيات</option>
+</select>
+<label>القرية / المنطقة</label>
+<select id="village">
+<option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option><option>العامرية</option>
+</select>
+<button class="savebtn" onclick="saveLoc()">تأكيد المكان ✅</button>
+</div></div>
+<div class="bottom"><div class="on">🏠<br>الرئيسية</div><div>▦<br>الأقسام</div><div style="font-size:22px">➕</div><div>🧾<br>طلباتي</div><div>👤<br>حسابي</div></div>
+<script>
+function openLoc(){document.getElementById('locModal').style.display='flex'}
+function saveLoc(){
+let v=document.getElementById('village').value;
+let g=document.getElementById('gov').value;
+document.getElementById('locText').innerText=v+'، '+g;
+document.getElementById('locModal').style.display='none';
+alert('تمام، انت دلوقتي في '+v+' ✅');
+}
+function updateCenter(){
+let gov=document.getElementById('gov').value;
+let c=document.getElementById('center');
+if(gov=='الدقهلية'){c.innerHTML='<option>المنصورة</option><option>ميت غمر</option><option>دكرنس</option>'}
+else if(gov=='الغربية'){c.innerHTML='<option>المحلة الكبرى</option><option>طنطا</option><option>زفتى</option>'}
+updateVillage();
+}
+function updateVillage(){
+let cen=document.getElementById('center').value;
+let v=document.getElementById('village');
+if(cen=='المحلة الكبرى'){v.innerHTML='<option>الدواخلية</option><option>محلة أبو علي</option><option>الهياتم</option><option>دنوشر</option>'}
+else if(cen=='طنطا'){v.innerHTML='<option>طنطا</option><option>برما</option><option>شوبر</option>'}
+else if(cen=='المنصورة'){v.innerHTML='<option>المنصورة</option><option>طلخا</option><option>نبروه</option>'}
+}
+document.getElementById('locModal').addEventListener('click',function(e){if(e.target==this)this.style.display='none'});
+</script>
 </body>
 </html>
