@@ -1,0 +1,15 @@
+{
+  "name": "بلدنا",
+  "short_name": "بلدنا",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1B9A4D",
+  "theme_color": "#1B9A4D",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
