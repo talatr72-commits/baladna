@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بلدنا</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B9A4D">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{font-family:Arial;background:#FFF6E8;margin:0;padding-bottom:90px;user-select:none;-webkit-user-select:none}
 .hero img{width:100%;height:auto;display:block;border-radius:0 0 25px 25px}
@@ -96,7 +98,7 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <button style="background:#fff;border:1px solid #1B9A4D;color:#1B9A4D;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:6px;cursor:pointer" onclick="document.getElementById('profileChangeInput').click()">📷 غير صورتك</button>
 <h2 id="accName" style="margin:8px 0 5px">أهلا بيك</h2><p id="accRole" style="color:#1B9A4D;font-weight:bold;margin:2px"></p><p id="accPhone" style="color:#777;margin:2px">📞</p><p id="accLoc" style="color:#777;margin:2px">📍 الدواخلية، الغربية</p><p id="accVillage" style="color:#777;margin:2px"></p></div>
 <div id="myWorkSection" style="display:none"><h3 style="padding:10px 0 0">🖼️ شغلي</h3><div class="gallery" id="myWorkGallery"></div></div>
-<div style="margin-top:14px"><div class="menu-item" onclick="openPage('ordersPage')">🧾 طلباتي <span>›</span></div><div class="menu-item" id="myWorkBtn" onclick="openPage('addPage')" style="display:none">➕ شغلي / أضف منتج وصورة <span>›</span></div><div class="menu-item" onclick="openLoc()">📍 غير مكاني <span>›</span></div><div class="menu-item" onclick="doLogout()" style="color:red">🚪 تسجيل خروج <span>›</span></div></div></div>
+<div style="margin-top:14px"><div class="menu-item" onclick="openPage('ordersPage')">🧾 طلباتي <span>›</span></div><div class="menu-item" id="myWorkBtn" onclick="openPage('addPage')" style="display:none">➕ شغلي / أضف منتج وصورة <span>›</span></div><div class="menu-item" onclick="openLoc()">📍 غير مكاني <span>›</span></div><div class="menu-item" id="installBtn" onclick="installApp()">📱 أضف بلدنا للشاشة الرئيسية <span>›</span></div><div class="menu-item" onclick="doLogout()" style="color:red">🚪 تسجيل خروج <span>›</span></div></div></div>
 
 <div class="page" id="soukPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>🛒 سوق بلدنا</h2><div id="soukList"></div></div>
 <div class="page" id="libraryPage"><span class="back" onclick="goHome()">‹ رجوع للرئيسية</span><h2>📚 مكتبات بلدنا</h2>
@@ -150,6 +152,9 @@ select,input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px 
 <div class="bottom"><div id="bHome" class="on" onclick="goHome()">🏠<br>الرئيسية</div><div id="bCats" onclick="openPage('catsPage')">▦<br>الأقسام</div><div onclick="openPage('addPage')" style="font-size:26px;line-height:1">➕</div><div id="bOrders" onclick="openPage('ordersPage')">🧾<br>طلباتي</div><div id="bAcc" onclick="goAccount()">👤<br>حسابي</div></div>
 <script>
 let ROLE='buyer'; let SELLER_IMG=''; let PRODUCT_IMG=''; let PROFILE_IMG='';
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null})}else{alert('دوس على ⋮ في المتصفح فوق، وبعدين اختار "أضف للشاشة الرئيسية" 📱')}}
 function getCat(job){try{if(job&&job.includes('مكتبة')||job&&job.includes('طباعة'))return 'library'; if(job=='خضار وفاكهة'||job=='بيض وطيور')return 'souk'; if(job&&job.includes('صيدلية')||job&&job.includes('دكتور'))return 'pharmacy'; if(job&&job.includes('توكتوك')||job&&job.includes('ميكروباص')||job&&job.includes('ربع نقل')||job&&job.includes('تروسيكل')||job&&job.includes('ملاكي'))return 'drivers';}catch(e){} return 'craft'}
 function getPage(cat){return cat=='craft'?'craftPage':cat=='library'?'libraryPage':cat=='drivers'?'driversPage':cat=='pharmacy'?'pharmacyPage':'soukPage'}
 let DEFAULTS=[
